@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#173b2c">
-<title>Santa's Missing Mail</title>
+<meta name="theme-color" content="#8f2636">
+<title>Santa's Missing Mail | A Christmas Delivery</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,15 +13,16 @@
 
 <style>
 :root {
-  --green: #193c2d;
-  --green2: #244b38;
-  --burgundy: #852e3c;
-  --red: #a33d48;
-  --gold: #c5a15b;
-  --ivory: #f5efe2;
+  --red: #a52f3d;
+  --dark-red: #752532;
+  --green: #174a35;
+  --deep-green: #103526;
+  --pine: #246443;
+  --gold: #d9b66f;
+  --cream: #f6ebdd;
   --paper: #fffaf0;
-  --ink: #3c342b;
-  --muted: #817668;
+  --ink: #44372e;
+  --muted: #8a7969;
 }
 
 * {
@@ -30,196 +31,179 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--green);
-  color: var(--ivory);
+  background: var(--cream);
+  color: var(--ink);
   font-family: "Nunito Sans", sans-serif;
   overflow-x: hidden;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
 
 ::selection {
-  background: var(--gold);
-  color: var(--green);
+  background: var(--red);
+  color: white;
 }
 
-/* ATMOSPHERE */
+/* SNOW */
 
 #snow {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   overflow: hidden;
-  z-index: 20;
+  pointer-events: none;
+  z-index: 50;
 }
 
-.flake {
+.snowflake {
   position: absolute;
-  top: -15px;
-  color: #fff;
-  opacity: .75;
-  animation: snowfall linear infinite;
+  top: -20px;
+  color: white;
   text-shadow: 0 0 8px white;
+  opacity: .85;
+  animation: snowFall linear forwards;
 }
 
-@keyframes snowfall {
+@keyframes snowFall {
   to {
-    transform: translate3d(35px, 110vh, 0) rotate(360deg);
+    transform: translate3d(45px, 110vh, 0) rotate(360deg);
+    opacity: .1;
   }
 }
 
-.lights {
-  position: fixed;
-  z-index: 30;
+/* LIGHT STRING */
+
+.light-string {
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
+  height: 32px;
   display: flex;
   justify-content: space-around;
+  z-index: 5;
   pointer-events: none;
-  padding: 0 12px;
+  padding: 0 10px;
 }
 
-.light {
-  width: 9px;
-  height: 13px;
-  margin-top: 0;
-  border-radius: 50%;
-  background: #f8d98b;
-  box-shadow: 0 0 12px 4px rgba(255,214,130,.45);
-  animation: twinkle 1.8s ease-in-out infinite alternate;
+.bulb {
+  width: 10px;
+  height: 15px;
+  background: #f7d88e;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 12px 4px rgba(247,216,142,.55);
+  animation: bulbGlow 1.8s ease-in-out infinite alternate;
 }
 
-.light:nth-child(3n) {
-  background: #d98a7d;
-  box-shadow: 0 0 12px 4px rgba(217,138,125,.4);
+.bulb:nth-child(3n) {
+  background: #e98c87;
+  box-shadow: 0 0 12px 4px rgba(233,140,135,.45);
+  animation-delay: .5s;
 }
 
-.light:nth-child(2n) {
-  animation-delay: .8s;
+.bulb:nth-child(4n) {
+  background: #a8cba5;
+  box-shadow: 0 0 12px 4px rgba(168,203,165,.45);
+  animation-delay: 1s;
 }
 
-@keyframes twinkle {
-  from { opacity: .4; filter: brightness(.7); }
-  to { opacity: 1; filter: brightness(1.4); }
+@keyframes bulbGlow {
+  from { opacity: .45; filter: brightness(.8); }
+  to { opacity: 1; filter: brightness(1.5); }
 }
 
-.bell {
-  display: inline-block;
-  animation: ring 3s ease-in-out infinite;
-  transform-origin: top center;
-}
-
-@keyframes ring {
-  0%, 85%, 100% { transform: rotate(0); }
-  88% { transform: rotate(12deg); }
-  92% { transform: rotate(-10deg); }
-  96% { transform: rotate(6deg); }
-}
-
-/* NAVIGATION */
+/* NAV */
 
 nav {
-  position: relative;
+  position: absolute;
   z-index: 10;
-  max-width: 1100px;
-  margin: auto;
-  padding: 28px 24px;
+  top: 35px;
+  left: 0;
+  width: 100%;
+  padding: 20px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  color: white;
 }
 
 .brand {
   font-family: "Cormorant Garamond", serif;
-  font-size: 22px;
-  letter-spacing: 1px;
+  font-size: 23px;
   color: var(--gold);
+  letter-spacing: 1px;
 }
 
 .nav-links {
   display: flex;
-  gap: 25px;
+  gap: 28px;
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .nav-links a {
-  opacity: .8;
-  transition: .3s;
+  transition: .25s;
+  opacity: .85;
 }
 
-.nav-links a:hover {
-  color: var(--gold);
-  opacity: 1;
-}
+.nav-links a:hover { color: var(--gold); opacity: 1; }
 
 /* GENERAL */
 
-section {
-  position: relative;
-  padding: 95px 22px;
-  scroll-margin-top: 25px;
-}
+section { position: relative; scroll-margin-top: 30px; }
 
 .container {
-  max-width: 1000px;
+  max-width: 1050px;
+  width: calc(100% - 42px);
   margin: auto;
 }
 
 .eyebrow {
-  color: var(--gold);
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
   font-weight: 800;
+  color: var(--red);
 }
 
-h1, h2, h3 {
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
   font-family: "Cormorant Garamond", serif;
+  font-size: clamp(42px, 6vw, 62px);
   font-weight: 500;
+  line-height: 1;
+  margin: 13px 0;
 }
 
-.section-title {
-  font-size: clamp(38px, 6vw, 58px);
-  margin: 12px 0;
-  line-height: 1.05;
-}
-
-.section-subtitle {
-  color: #d3c7b4;
-  font-size: 13px;
-  line-height: 1.8;
+.section-heading p {
+  color: var(--muted);
   max-width: 480px;
-  margin: 0 auto;
+  margin: auto;
+  font-size: 13px;
+  line-height: 1.9;
 }
 
-.gold-line {
-  width: 55px;
+.gold-divider {
+  width: 60px;
   height: 1px;
   background: var(--gold);
   margin: 22px auto;
 }
 
 .btn {
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: var(--green);
-  padding: 13px 25px;
+  display: inline-block;
+  padding: 14px 26px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: white;
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -229,485 +213,606 @@ h1, h2, h3 {
 
 .btn:hover {
   background: transparent;
-  color: var(--gold);
-  transform: translateY(-2px);
+  color: var(--red);
+  transform: translateY(-3px);
 }
 
-.btn-outline {
-  background: transparent;
-  color: var(--gold);
-}
-
-.btn-outline:hover {
+.btn.gold {
   background: var(--gold);
-  color: var(--green);
+  border-color: var(--gold);
+  color: var(--deep-green);
 }
 
 /* HERO */
 
 .hero {
-  min-height: 680px;
-  display: flex;
-  align-items: center;
-  text-align: center;
+  min-height: 760px;
   background:
-    radial-gradient(ellipse at center, rgba(51,88,64,.7), transparent 70%),
-    linear-gradient(150deg, #173629, #10291f);
-  padding-top: 70px;
-  padding-bottom: 100px;
+    linear-gradient(180deg, rgba(14,37,30,.28), rgba(14,37,30,.85)),
+    radial-gradient(ellipse at 50% 35%, #416c53, #183d2d 72%);
+  color: white;
+  padding: 170px 20px 90px;
+  overflow: hidden;
+  text-align: center;
 }
 
-.hero-inner {
+.hero::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
   width: 100%;
-  max-width: 800px;
+  height: 100px;
+  background: #f6ebdd;
+  clip-path: polygon(0 65%, 10% 53%, 20% 64%, 32% 45%, 45% 62%, 58% 47%, 70% 62%, 84% 46%, 100% 60%, 100% 100%, 0 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 700px;
   margin: auto;
 }
 
-.postmark {
-  width: 95px;
-  height: 95px;
-  border: 1px solid rgba(197,161,91,.65);
-  border-radius: 50%;
-  margin: 35px auto;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 29px;
-  transform: rotate(-12deg);
-  position: relative;
-}
-
-.postmark::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px dashed var(--gold);
-  border-radius: 50%;
-}
+.hero .eyebrow { color: var(--gold); }
 
 .hero h1 {
-  font-size: clamp(55px, 10vw, 94px);
-  line-height: .95;
-  color: var(--ivory);
-  margin: 20px 0;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: clamp(55px, 10vw, 100px);
+  line-height: .9;
+  margin: 23px 0;
+  text-shadow: 0 5px 25px rgba(0,0,0,.2);
 }
 
 .hero h1 span {
   display: block;
+  color: #e6c47e;
   font-style: italic;
-  color: var(--gold);
 }
 
 .hero-description {
-  color: #d7cdbb;
-  font-size: 14px;
+  max-width: 440px;
+  margin: 25px auto 30px;
+  font-size: 13px;
   line-height: 2;
-  max-width: 430px;
-  margin: 22px auto 30px;
+  color: #f2e8d9;
 }
 
-.hero-bottom {
-  margin-top: 70px;
-  color: #b9ad9a;
-  font-size: 9px;
-  letter-spacing: 3px;
+/* HERO POST OFFICE ILLUSTRATION */
+
+.post-office {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 90%);
+  margin: 50px auto 0;
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,.2));
+}
+
+.post-office svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hero-star {
+  position: absolute;
+  color: #f5d58d;
+  font-size: 20px;
+  animation: starTwinkle 2s infinite alternate;
+}
+
+.hero-star.one { top: 25%; left: 12%; }
+.hero-star.two { top: 42%; right: 12%; animation-delay: .8s; }
+.hero-star.three { top: 12%; right: 23%; animation-delay: 1.3s; }
+
+@keyframes starTwinkle {
+  from { opacity: .3; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+/* GARLAND */
+
+.garland {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  border-top: 7px solid #245d3e;
+  border-radius: 0 0 50% 50%;
+  opacity: .9;
+}
+
+.garland::before,
+.garland::after {
+  content: "✦  ❧  ✦  ❧  ✦  ❧  ✦  ❧  ✦";
+  position: absolute;
+  top: 4px;
+  width: 100%;
+  color: #d9b66f;
+  text-align: center;
+  letter-spacing: 17px;
+  font-size: 12px;
 }
 
 /* AFFECTION */
 
 .affection {
-  background: var(--ivory);
-  color: var(--ink);
-  text-align: center;
-}
-
-.affection .section-subtitle {
-  color: var(--muted);
+  background: var(--cream);
+  padding: 100px 0;
 }
 
 .affection-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
-  margin-top: 50px;
-  text-align: left;
 }
 
 .affection-card {
-  position: relative;
   background: var(--paper);
-  border: 1px solid #e5d8c1;
+  border: 1px solid #e6d7bd;
+  position: relative;
   padding: 32px;
-  min-height: 210px;
-  transition: .3s;
+  min-height: 230px;
   overflow: hidden;
+  transition: .3s;
 }
 
 .affection-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(55,40,20,.08);
+  box-shadow: 0 14px 30px rgba(80,45,30,.1);
+}
+
+.affection-card::after {
+  content: "✦";
+  position: absolute;
+  right: 20px;
+  bottom: -25px;
+  font-size: 95px;
+  color: rgba(197,161,91,.12);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .card-number {
+  color: var(--red);
   font-size: 10px;
   letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.card-symbol {
+  font-size: 24px;
   color: var(--gold);
 }
 
-.card-icon {
-  font-size: 28px;
-  margin: 18px 0 10px;
-}
-
 .affection-card h3 {
-  font-size: 29px;
+  font-family: "Cormorant Garamond", serif;
   color: var(--green);
-  margin-bottom: 8px;
+  font-size: 32px;
+  font-weight: 600;
+  margin: 24px 0 8px;
 }
 
 .affection-card p {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.8;
+  max-width: 260px;
 }
 
-.card-action {
-  margin-top: 20px;
-  color: var(--burgundy);
-  background: transparent;
+.text-button {
+  position: relative;
+  z-index: 2;
   border: 0;
+  border-bottom: 1px solid var(--gold);
+  background: transparent;
+  color: var(--red);
+  margin-top: 20px;
+  padding-bottom: 5px;
+  text-transform: uppercase;
   font-size: 10px;
   letter-spacing: 1.5px;
-  text-transform: uppercase;
   font-weight: 800;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 5px;
 }
 
-/* INTERACTION DISPLAY */
+/* INTERACTION */
 
 .interaction-result {
-  margin-top: 28px;
-  background: #eee5d5;
-  padding: 24px;
-  color: var(--green);
+  margin-top: 25px;
+  background: #e7dbc7;
+  padding: 25px;
   text-align: center;
-  min-height: 100px;
+  min-height: 110px;
   display: grid;
-  place-items: center;
-  gap: 8px;
+  place-content: center;
+  gap: 7px;
+  color: var(--green);
 }
 
-.result-message {
+.result-main {
   font-family: "Cormorant Garamond", serif;
-  font-size: 25px;
+  font-size: 27px;
 }
 
-.result-small {
+.result-sub {
   color: var(--muted);
   font-size: 11px;
 }
 
-.hug-animation {
-  font-size: 45px;
-  animation: hug 1s ease;
+.animation-icon {
+  font-size: 38px;
+  animation: pop .7s ease;
 }
 
-@keyframes hug {
-  0% { transform: scale(.5); }
-  50% { transform: scale(1.3); }
+@keyframes pop {
+  0% { transform: scale(.4); opacity: 0; }
+  65% { transform: scale(1.3); opacity: 1; }
   100% { transform: scale(1); }
-}
-
-.kiss-animation {
-  font-size: 36px;
-  animation: kiss 1s ease;
-}
-
-@keyframes kiss {
-  0% { transform: scale(.4) rotate(-20deg); opacity: 0; }
-  60% { transform: scale(1.4) rotate(10deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0); }
-}
-
-#kissCount {
-  color: var(--burgundy);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 28px;
 }
 
 /* COUPONS */
 
-.coupon-area {
-  margin-top: 50px;
+.coupon-section {
+  padding-top: 90px;
+}
+
+.coupon-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 15px;
+  margin-top: 35px;
 }
 
 .coupon {
+  min-height: 165px;
+  padding: 20px 12px;
   background: #fffaf0;
   color: var(--ink);
-  border: 1px dashed var(--gold);
-  padding: 23px 14px;
-  min-height: 160px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  transition: .3s;
+  border: 1px dashed #bd9b5c;
+  position: relative;
+  transition: .25s;
 }
 
+.coupon::before,
+.coupon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--cream);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.coupon::before { left: -8px; }
+.coupon::after { right: -8px; }
+
 .coupon:hover {
-  transform: translateY(-4px) rotate(-1deg);
+  transform: translateY(-4px);
+  background: white;
+}
+
+.coupon .coupon-no {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
 }
 
 .coupon strong {
-  color: var(--burgundy);
+  display: block;
+  margin: 12px 0;
   font-family: "Cormorant Garamond", serif;
-  font-size: 23px;
-  font-weight: 600;
+  font-size: 24px;
+  color: var(--red);
 }
 
-.coupon span {
+.coupon small {
   font-size: 10px;
   color: var(--muted);
 }
 
-.coupon small {
-  color: var(--gold);
-  letter-spacing: 2px;
-  font-size: 9px;
-}
-
 .coupon-result {
-  text-align: center;
-  color: var(--green);
-  background: #e9dfcc;
+  margin-top: 20px;
+  background: #e7dbc7;
   padding: 20px;
-  margin-top: 18px;
+  text-align: center;
   font-family: "Cormorant Garamond", serif;
   font-size: 23px;
+  color: var(--green);
 }
 
 /* NOTES */
 
-.notes-area {
-  margin-top: 45px;
+.notes-section {
+  padding-top: 90px;
+}
+
+.notes-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
+  margin-top: 35px;
 }
 
 .note {
-  padding: 25px;
+  position: relative;
+  padding: 28px;
+  min-height: 130px;
   background: #fffaf0;
-  color: var(--ink);
+  border: 1px solid #e5d5ba;
+  border-top: 4px solid var(--red);
   text-align: left;
-  border-left: 3px solid var(--gold);
+}
+
+.note::after {
+  content: "♥";
+  position: absolute;
+  right: 17px;
+  bottom: 12px;
+  color: rgba(165,47,61,.18);
+  font-size: 27px;
 }
 
 .note p {
   font-family: "Caveat", cursive;
   font-size: 23px;
   line-height: 1.4;
+  color: var(--green);
 }
 
 .note span {
   display: block;
-  margin-top: 12px;
-  font-size: 9px;
   color: var(--muted);
+  font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
+  margin-top: 15px;
 }
 
 /* CHRISTMAS CORNER */
 
 .christmas {
-  background: #102a20;
-  text-align: center;
+  padding: 100px 0;
+  background:
+    radial-gradient(ellipse at 50% 60%, #285c40, transparent 70%),
+    var(--deep-green);
+  color: white;
   overflow: hidden;
 }
 
-.christmas-scene {
-  margin: 55px auto 0;
-  max-width: 720px;
-  min-height: 350px;
-  border: 1px solid rgba(197,161,91,.35);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(69,104,75,.55), transparent 55%),
-    linear-gradient(#173b2b, #10271f);
+.christmas .section-heading p { color: #d5d9c9; }
+.christmas .eyebrow { color: var(--gold); }
+
+.tree-scene {
+  position: relative;
+  min-height: 470px;
+  margin: 40px auto 0;
+  max-width: 850px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 45px;
-  padding: 35px;
-  position: relative;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid rgba(217,182,111,.35);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(217,182,111,.12), transparent 40%),
+    linear-gradient(180deg, #214b37, #123525);
 }
 
-.tree {
-  position: relative;
-  font-size: 135px;
-  line-height: 1;
-  filter: drop-shadow(0 0 15px rgba(197,161,91,.2));
-  animation: treeGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes treeGlow {
-  from { filter: drop-shadow(0 0 6px rgba(197,161,91,.1)); }
-  to { filter: drop-shadow(0 0 20px rgba(197,161,91,.45)); }
-}
-
-.snowman {
-  font-size: 90px;
-  filter: drop-shadow(0 0 12px rgba(255,255,255,.15));
-}
-
-.scene-text {
+.tree-scene::after {
+  content: "";
   position: absolute;
-  bottom: 18px;
-  left: 0;
-  right: 0;
-  color: #c9bda7;
-  font-size: 10px;
+  bottom: 0;
+  width: 100%;
+  height: 75px;
+  background: #f6ebdd;
+  clip-path: polygon(0 35%, 15% 18%, 30% 40%, 45% 20%, 65% 42%, 80% 15%, 100% 35%, 100% 100%, 0 100%);
+}
+
+.tree-art {
+  position: relative;
+  z-index: 2;
+  width: min(360px, 72%);
+  margin-bottom: 38px;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,.25));
+}
+
+.tree-art svg {
+  width: 100%;
+  height: auto;
+}
+
+.present {
+  position: absolute;
+  z-index: 3;
+  bottom: 48px;
+  font-size: 42px;
+}
+
+.present.left { left: 14%; }
+.present.right { right: 14%; }
+
+.scene-bell {
+  position: absolute;
+  top: 25px;
+  right: 28px;
+  font-size: 30px;
+  animation: bellSwing 3s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes bellSwing {
+  0%, 85%, 100% { transform: rotate(0); }
+  90% { transform: rotate(15deg); }
+  95% { transform: rotate(-12deg); }
+}
+
+.scene-caption {
+  position: absolute;
+  z-index: 4;
+  bottom: 17px;
+  color: var(--green);
+  font-size: 9px;
   letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.snowball-area {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.snowball-area p {
+  font-size: 12px;
+  color: #d6dfd4;
+  line-height: 1.8;
+}
+
+.snowball-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
 }
 
 .snowball {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c3d8d0;
+  border-radius: 50%;
   background: #fffaf0;
   color: var(--green);
-  border: 0;
-  border-radius: 50%;
-  width: 43px;
-  height: 43px;
-  font-size: 20px;
+  font-size: 19px;
   transition: .2s;
 }
 
-.snowball:hover {
-  transform: scale(1.2);
-}
+.snowball:hover { transform: scale(1.15) rotate(20deg); }
 
 .snowball-message {
-  margin-top: 22px;
-  min-height: 30px;
+  min-height: 28px;
   color: var(--gold);
   font-family: "Caveat", cursive;
-  font-size: 23px;
+  font-size: 24px;
 }
 
 /* LETTER */
 
 .letter-section {
-  background: #e8dfcf;
-  color: var(--ink);
-  text-align: center;
+  padding: 105px 0;
+  background: #e9ddca;
 }
 
 .letter-paper {
+  max-width: 700px;
+  margin: 40px auto 0;
+  padding: clamp(30px, 7vw, 70px);
   background: #fffaf0;
-  max-width: 680px;
-  margin: 45px auto 0;
-  padding: clamp(28px, 7vw, 65px);
-  text-align: left;
-  border: 1px solid #d6c6a9;
-  box-shadow: 0 20px 45px rgba(55,40,20,.12);
+  border: 1px solid #d6c29d;
+  box-shadow: 0 20px 50px rgba(70,50,30,.12);
   position: relative;
 }
 
 .letter-paper::before {
-  content: "✦";
+  content: "✦  ❧  ✦";
   display: block;
-  color: var(--gold);
   text-align: center;
-  font-size: 24px;
-  margin-bottom: 22px;
+  color: var(--gold);
+  font-size: 22px;
+  margin-bottom: 28px;
 }
 
 .letter-date {
+  text-align: right;
   color: var(--muted);
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  text-align: right;
   margin-bottom: 35px;
 }
 
 .letter-paper h3 {
-  color: var(--burgundy);
-  font-size: 32px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 35px;
+  color: var(--red);
   margin-bottom: 22px;
 }
 
 .letter-paper p {
   font-size: 13px;
   line-height: 2.1;
-  color: #5b5044;
+  color: #594b3d;
   margin-bottom: 17px;
   white-space: pre-line;
 }
 
-.letter-signature {
+.signature {
+  margin-top: 30px;
   font-family: "Caveat", cursive;
-  color: var(--burgundy);
-  font-size: 30px;
-  margin-top: 28px;
+  font-size: 32px;
+  color: var(--red);
 }
 
 /* FOOTER */
 
 footer {
-  background: #10271e;
-  padding: 55px 20px;
+  background: #102c20;
+  padding: 65px 20px;
   text-align: center;
+  color: white;
+  position: relative;
+}
+
+footer::before {
+  content: "❧  ✦  ❧  ✦  ❧";
+  display: block;
+  color: var(--gold);
+  letter-spacing: 9px;
+  margin-bottom: 20px;
 }
 
 footer h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 38px;
   color: var(--gold);
-  font-size: 34px;
-  margin: 15px 0;
+  font-weight: 500;
 }
 
 footer p {
-  font-size: 10px;
+  color: #d5cbb9;
+  font-size: 9px;
   letter-spacing: 2px;
-  color: #c4b9a7;
   line-height: 2;
+  margin-top: 15px;
 }
 
-.footer-star {
-  color: var(--gold);
-  font-size: 20px;
-}
+/* FLOATING EFFECT */
 
-/* FLOATING HEARTS */
-
-.floating {
+.float-effect {
   position: fixed;
-  z-index: 50;
   pointer-events: none;
-  animation: floatUp 2s ease-out forwards;
-  font-size: 25px;
+  z-index: 100;
+  animation: floatAway 1.8s ease forwards;
 }
 
-@keyframes floatUp {
+@keyframes floatAway {
   from { opacity: 1; transform: translateY(0) scale(.7); }
-  to { opacity: 0; transform: translateY(-120px) scale(1.5); }
+  to { opacity: 0; transform: translateY(-120px) scale(1.4); }
 }
 
 /* RESPONSIVE */
 
 @media(max-width:650px) {
   nav {
-    padding: 24px 18px;
+    padding: 20px 18px;
   }
 
-  .brand {
-    font-size: 19px;
-  }
+  .brand { font-size: 18px; }
 
   .nav-links {
     gap: 12px;
@@ -716,60 +821,35 @@ footer p {
   }
 
   .hero {
-    min-height: 620px;
+    min-height: 690px;
+    padding-top: 150px;
   }
 
-  section {
-    padding: 75px 18px;
-  }
+  .post-office { margin-top: 35px; }
 
-  .affection-grid {
-    gap: 10px;
-  }
+  .affection,
+  .christmas { padding: 75px 0; }
 
-  .affection-card {
-    padding: 20px 16px;
-    min-height: 195px;
-  }
+  .affection-card { padding: 22px; min-height: 210px; }
 
-  .affection-card h3 {
-    font-size: 24px;
-  }
+  .affection-card h3 { font-size: 27px; }
 
-  .coupon-area {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .coupon-grid { grid-template-columns: repeat(2, 1fr); }
 
-  .notes-area {
-    grid-template-columns: 1fr;
-  }
+  .notes-grid { grid-template-columns: 1fr; }
 
-  .christmas-scene {
-    gap: 20px;
-    min-height: 290px;
-  }
+  .tree-scene { min-height: 370px; }
 
-  .tree {
-    font-size: 100px;
-  }
-
-  .snowman {
-    font-size: 65px;
-  }
+  .present.left { left: 5%; }
+  .present.right { right: 5%; }
 }
 
-@media(max-width:380px) {
-  .nav-links {
-    gap: 8px;
-  }
-
-  .affection-card {
-    padding: 17px 12px;
-  }
-
-  .affection-card h3 {
-    font-size: 21px;
-  }
+@media(max-width:390px) {
+  .brand { font-size: 16px; }
+  .nav-links { gap: 8px; font-size: 7px; }
+  .affection-grid { gap: 10px; }
+  .affection-card { padding: 17px; }
+  .affection-card h3 { font-size: 23px; }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -786,201 +866,277 @@ footer p {
 
 <div id="snow"></div>
 
-<div class="lights" aria-hidden="true">
-  <span class="light"></span><span class="light"></span>
-  <span class="light"></span><span class="light"></span>
-  <span class="light"></span><span class="light"></span>
-  <span class="light"></span><span class="light"></span>
-  <span class="light"></span><span class="light"></span>
-  <span class="light"></span><span class="light"></span>
-  <span class="light"></span><span class="light"></span>
-</div>
-
 <audio id="music" src="chris.m4a" loop preload="auto"></audio>
-
-<nav>
-  <div class="brand">✦ Santa's Missing Mail</div>
-  <div class="nav-links">
-    <a href="#home">Home</a>
-    <a href="#affection">Affection</a>
-    <a href="#letter">Letter</a>
-  </div>
-</nav>
 
 <!-- OPENING -->
 
 <section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="eyebrow">The North Pole Postal Service</div>
 
-    <div class="postmark">25<br>DEC</div>
+  <div class="light-string" aria-hidden="true">
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+  </div>
+
+  <nav>
+    <div class="brand">✦ Santa's Missing Mail</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#affection">Affection</a>
+      <a href="#letter">Letter</a>
+    </div>
+  </nav>
+
+  <span class="hero-star one">✧</span>
+  <span class="hero-star two">✦</span>
+  <span class="hero-star three">✧</span>
+
+  <div class="hero-content">
+    <div class="eyebrow">The North Pole Postal Service · Est. 1892</div>
 
     <h1>Santa's <span>Missing Mail</span></h1>
 
-    <div class="gold-line"></div>
+    <div class="gold-divider"></div>
 
     <p class="hero-description">
       Somewhere between the North Pole and your doorstep,
-      a special Christmas delivery was waiting just for you.
+      a very special Christmas delivery was waiting just for you.
     </p>
 
-    <button class="btn" id="openMail">
-      Open Your Christmas Mail
+    <button class="btn gold" id="openMail">
+      Open Your Christmas Mail ✦
     </button>
 
-    <div class="hero-bottom">
-      <span class="bell">🔔</span>
-      &nbsp; A SPECIAL DELIVERY &nbsp;
-      <span class="bell">🔔</span>
+    <!-- POST OFFICE SVG -->
+    <div class="post-office">
+      <svg viewBox="0 0 500 310" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#c74c4e"/>
+            <stop offset="1" stop-color="#852c3b"/>
+          </linearGradient>
+          <linearGradient id="roof" x1="0" x2="1">
+            <stop stop-color="#244d39"/>
+            <stop offset="1" stop-color="#143626"/>
+          </linearGradient>
+        </defs>
+
+        <!-- snowy ground -->
+        <path d="M0 277 Q120 245 240 270 T500 265 L500 310 L0 310Z" fill="#f7f1e6"/>
+
+        <!-- building -->
+        <rect x="105" y="125" width="290" height="155" rx="3" fill="url(#wall)"/>
+        <path d="M75 132 L250 25 L425 132Z" fill="url(#roof)" stroke="#d9b66f" stroke-width="4"/>
+        <path d="M88 125 L250 30 L412 125" fill="none" stroke="#fff8ec" stroke-width="13" stroke-linecap="round"/>
+
+        <!-- roof snow -->
+        <path d="M84 125 Q130 110 155 126 T220 121 T285 125 T360 121 T418 125" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/>
+
+        <!-- chimney -->
+        <rect x="335" y="50" width="32" height="65" fill="#a52f3d"/>
+        <path d="M328 52 H374 L368 42 H333Z" fill="#fffaf0"/>
+
+        <!-- windows -->
+        <rect x="128" y="155" width="65" height="62" fill="#f5c878" stroke="#e9d7ad" stroke-width="6"/>
+        <path d="M160 155 V217 M128 186 H193" stroke="#8b343a" stroke-width="5"/>
+        <rect x="307" y="155" width="65" height="62" fill="#f5c878" stroke="#e9d7ad" stroke-width="6"/>
+        <path d="M339 155 V217 M307 186 H372" stroke="#8b343a" stroke-width="5"/>
+
+        <!-- door -->
+        <rect x="211" y="174" width="78" height="106" rx="3" fill="#174a35" stroke="#d9b66f" stroke-width="5"/>
+        <circle cx="275" cy="227" r="4" fill="#d9b66f"/>
+        <rect x="224" y="188" width="52" height="40" rx="2" fill="#e5bd70"/>
+        <text x="250" y="213" text-anchor="middle" font-size="12" fill="#752532" font-family="Georgia">POST</text>
+
+        <!-- wreath -->
+        <circle cx="250" cy="153" r="22" fill="none" stroke="#326c45" stroke-width="9"/>
+        <circle cx="250" cy="153" r="6" fill="#a52f3d"/>
+        <path d="M242 169 Q250 183 258 169" stroke="#d9b66f" stroke-width="4" fill="none"/>
+
+        <!-- sign -->
+        <rect x="170" y="105" width="160" height="27" rx="3" fill="#f6ebdd" stroke="#d9b66f" stroke-width="2"/>
+        <text x="250" y="123" text-anchor="middle" font-size="12" letter-spacing="2" fill="#174a35" font-family="Georgia">SANTA'S POST OFFICE</text>
+
+        <!-- mailbox -->
+        <rect x="25" y="220" width="57" height="60" rx="5" fill="#a52f3d" stroke="#d9b66f" stroke-width="3"/>
+        <path d="M20 221 Q53 195 87 221Z" fill="#8a2936"/>
+        <rect x="35" y="236" width="37" height="7" fill="#f6ebdd"/>
+        <text x="53" y="265" font-size="9" text-anchor="middle" fill="#f6ebdd" font-family="Georgia">MAIL</text>
+
+        <!-- tree -->
+        <path d="M430 270 L455 185 L480 270Z" fill="#245d3e"/>
+        <path d="M436 240 L455 158 L474 240Z" fill="#1d5035"/>
+        <path d="M449 270 V282" stroke="#79543a" stroke-width="8"/>
+        <circle cx="454" cy="190" r="4" fill="#e5bd70"/>
+        <circle cx="443" cy="227" r="4" fill="#d65b59"/>
+        <circle cx="464" cy="243" r="4" fill="#e5bd70"/>
+        <path d="M455 145 L461 157 H449Z" fill="#e5bd70"/>
+
+        <!-- snow -->
+        <g fill="#fffaf0">
+          <circle cx="115" cy="260" r="3"/>
+          <circle cx="180" cy="285" r="4"/>
+          <circle cx="320" cy="280" r="3"/>
+          <circle cx="390" cy="264" r="4"/>
+          <circle cx="60" cy="200" r="3"/>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
 
-<!-- AFFECTION -->
+<!-- AFFECTION PACKAGE -->
 
 <section class="affection" id="affection">
   <div class="container">
-    <div class="eyebrow">A package full of affection</div>
-    <h2 class="section-title">A Little Something for You</h2>
-    <div class="gold-line"></div>
-    <p class="section-subtitle">
-      Not everything can fit inside an envelope.
-      So, here's a package filled with all the affection
-      I wanted to send your way.
-    </p>
+
+    <div class="section-heading">
+      <div class="eyebrow">A package full of affection</div>
+      <h2>Your Christmas Package</h2>
+      <div class="gold-divider"></div>
+      <p>
+        Not everything can fit inside an envelope.
+        So here's a special package filled with all the affection
+        I wanted to send your way.
+      </p>
+    </div>
 
     <div class="affection-grid">
 
-      <div class="affection-card">
-        <div class="card-number">01 / WARM DELIVERY</div>
-        <div class="card-icon">♡</div>
-        <h3>Virtual Hug</h3>
-        <p>For whenever you need a warm, comforting hug.</p>
-        <button class="card-action" id="hugButton">Receive a hug →</button>
-      </div>
-
-      <div class="affection-card">
-        <div class="card-number">02 / SWEET DELIVERY</div>
-        <div class="card-icon">♥</div>
-        <h3>Kiss Delivery</h3>
-        <p>A few kisses, specially delivered with love.</p>
-        <button class="card-action" id="kissButton">Receive a kiss →</button>
-        <div style="margin-top:12px;font-size:11px;color:#817668">
-          Kisses received: <strong id="kissCount">0</strong>
+      <article class="affection-card">
+        <div class="card-top">
+          <span class="card-number">01 · WARM DELIVERY</span>
+          <span class="card-symbol">♡</span>
         </div>
-      </div>
+        <h3>Virtual Hug</h3>
+        <p>A warm hug for every moment you need a little comfort.</p>
+        <button class="text-button" id="hugButton">Receive a hug →</button>
+      </article>
 
-      <div class="affection-card">
-        <div class="card-number">03 / REDEEMABLE</div>
-        <div class="card-icon">✉</div>
+      <article class="affection-card">
+        <div class="card-top">
+          <span class="card-number">02 · SWEET DELIVERY</span>
+          <span class="card-symbol">♥</span>
+        </div>
+        <h3>Kiss Delivery</h3>
+        <p>A few kisses, carefully wrapped and delivered with love.</p>
+        <button class="text-button" id="kissButton">Receive a kiss →</button>
+        <p style="margin-top:12px">Kisses received: <b id="kissCount">0</b></p>
+      </article>
+
+      <article class="affection-card">
+        <div class="card-top">
+          <span class="card-number">03 · REDEEMABLE</span>
+          <span class="card-symbol">✉</span>
+        </div>
         <h3>Love Coupons</h3>
-        <p>Little promises you can redeem whenever you want.</p>
-        <button class="card-action" onclick="document.getElementById('coupons').scrollIntoView({behavior:'smooth'})">
-          View coupons →
-        </button>
-      </div>
+        <p>Sweet little promises you can redeem whenever you like.</p>
+        <button class="text-button" onclick="document.getElementById('coupons').scrollIntoView({behavior:'smooth'})">View coupons →</button>
+      </article>
 
-      <div class="affection-card">
-        <div class="card-number">04 / PERSONAL NOTES</div>
-        <div class="card-icon">✧</div>
+      <article class="affection-card">
+        <div class="card-top">
+          <span class="card-number">04 · PERSONAL NOTES</span>
+          <span class="card-symbol">✧</span>
+        </div>
         <h3>Love Notes</h3>
-        <p>Some sweet reminders, written just for you.</p>
-        <button class="card-action" onclick="document.getElementById('notes').scrollIntoView({behavior:'smooth'})">
-          Read notes →
-        </button>
-      </div>
+        <p>A collection of words I hope will make you smile.</p>
+        <button class="text-button" onclick="document.getElementById('notes').scrollIntoView({behavior:'smooth'})">Read notes →</button>
+      </article>
 
     </div>
 
     <div class="interaction-result" id="interactionResult">
-      <div class="result-message">Your affection package awaits.</div>
-      <div class="result-small">Choose a delivery above to begin.</div>
+      <div class="result-main">Your affection package awaits.</div>
+      <div class="result-sub">Choose a delivery above to begin. ♡</div>
     </div>
 
     <!-- COUPONS -->
 
-    <div id="coupons" style="padding-top:75px">
-      <div class="eyebrow">A few promises for you</div>
-      <h2 class="section-title">Love Coupons</h2>
-      <p class="section-subtitle">
-        Every coupon comes with a promise. Pick one to redeem it.
-      </p>
+    <div class="coupon-section" id="coupons">
+      <div class="section-heading">
+        <div class="eyebrow">A few promises for you</div>
+        <h2>Love Coupons</h2>
+        <p>Pick a coupon and redeem your special promise.</p>
+      </div>
 
-      <div class="coupon-area">
+      <div class="coupon-grid">
         <button class="coupon" onclick="redeemCoupon('One long, warm hug. No rush, no letting go too soon.')">
-          <small>COUPON Nº 001</small>
+          <span class="coupon-no">COUPON Nº 001</span>
           <strong>One Warm Hug</strong>
-          <span>Redeem your hug ♡</span>
+          <small>Redeem your hug ♡</small>
         </button>
 
         <button class="coupon" onclick="redeemCoupon('An entire evening reserved for us. Just quality time together.')">
-          <small>COUPON Nº 002</small>
+          <span class="coupon-no">COUPON Nº 002</span>
           <strong>Quality Time</strong>
-          <span>Just us, together ♡</span>
+          <small>Just us, together ♡</small>
         </button>
 
         <button class="coupon" onclick="redeemCoupon('Unlimited kisses, whenever you feel like asking for one.')">
-          <small>COUPON Nº 003</small>
+          <span class="coupon-no">COUPON Nº 003</span>
           <strong>Unlimited Kisses</strong>
-          <span>A sweet little promise ♡</span>
+          <small>A sweet promise ♡</small>
         </button>
 
         <button class="coupon" onclick="redeemCoupon('One day where you get to choose everything we do.')">
-          <small>COUPON Nº 004</small>
+          <span class="coupon-no">COUPON Nº 004</span>
           <strong>Your Choice</strong>
-          <span>Your day, your rules ♡</span>
+          <small>Your day, your rules ♡</small>
         </button>
 
         <button class="coupon" onclick="redeemCoupon('A heartfelt reminder of how appreciated and loved you are.')">
-          <small>COUPON Nº 005</small>
+          <span class="coupon-no">COUPON Nº 005</span>
           <strong>Love Reminder</strong>
-          <span>Just in case you forget ♡</span>
+          <small>Just in case you forget ♡</small>
         </button>
 
         <button class="coupon" onclick="redeemCoupon('A surprise date, planned with all the care you deserve.')">
-          <small>COUPON Nº 006</small>
+          <span class="coupon-no">COUPON Nº 006</span>
           <strong>Surprise Date</strong>
-          <span>Something special awaits ♡</span>
+          <small>Something special awaits ♡</small>
         </button>
       </div>
 
       <div class="coupon-result" id="couponResult">
-        Your redeemed coupon will appear here.
+        ✦ Your redeemed coupon will appear here.
       </div>
     </div>
 
     <!-- NOTES -->
 
-    <div id="notes" style="padding-top:90px">
-      <div class="eyebrow">Words from the heart</div>
-      <h2 class="section-title">Love Notes</h2>
-      <p class="section-subtitle">
-        A few words to keep close, especially on days
-        when you need a reminder.
-      </p>
+    <div class="notes-section" id="notes">
+      <div class="section-heading">
+        <div class="eyebrow">Words from the heart</div>
+        <h2>Love Notes</h2>
+        <p>Some words to keep close, especially on days you need them.</p>
+      </div>
 
-      <div class="notes-area">
-        <div class="note">
-          <p>"You make ordinary days feel a little more special just by being in them."</p>
+      <div class="notes-grid">
+        <article class="note">
+          <p>"You make ordinary days feel more special just by being in them."</p>
           <span>With affection · 01</span>
-        </div>
+        </article>
 
-        <div class="note">
+        <article class="note">
           <p>"I hope you know how much happiness you bring into my world."</p>
           <span>With affection · 02</span>
-        </div>
+        </article>
 
-        <div class="note">
+        <article class="note">
           <p>"If I could wrap one thing and put it under the tree, it would be a reminder of how precious you are."</p>
           <span>With affection · 03</span>
-        </div>
+        </article>
 
-        <div class="note">
+        <article class="note">
           <p>"No matter how busy life gets, I hope we always find time for each other."</p>
           <span>With affection · 04</span>
-        </div>
+        </article>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -988,34 +1144,108 @@ footer p {
 
 <section class="christmas">
   <div class="container">
-    <div class="eyebrow">A little winter magic</div>
-    <h2 class="section-title">Christmas Corner</h2>
-    <div class="gold-line"></div>
-    <p class="section-subtitle">
-      A quiet Christmas night, warm lights,
-      falling snow, and a little fun along the way.
-    </p>
 
-    <div class="christmas-scene">
-      <div class="snowman">☃️</div>
-      <div class="tree">🎄</div>
-      <div class="scene-text">A WINTER NIGHT AT THE NORTH POLE</div>
+    <div class="section-heading">
+      <div class="eyebrow">A winter night at the North Pole</div>
+      <h2>Christmas Corner</h2>
+      <div class="gold-divider"></div>
+      <p>
+        A little Christmas magic, warm lights,
+        snowy evenings, and a tree decorated just for the season.
+      </p>
     </div>
 
-    <div style="margin-top:35px">
-      <div class="eyebrow">A snowball for you</div>
-      <p class="section-subtitle" style="margin-top:12px">
-        Throw a snowball and send a little Christmas cheer.
-      </p>
-      <div style="display:flex;justify-content:center;gap:15px;margin-top:20px">
+    <div class="tree-scene">
+
+      <span class="scene-bell">🔔</span>
+      <span class="present left">🎁</span>
+      <span class="present right">🎁</span>
+
+      <!-- CHRISTMAS TREE SVG -->
+      <div class="tree-art">
+        <svg viewBox="0 0 350 440" xmlns="http://www.w3.org/2000/svg">
+
+          <defs>
+            <linearGradient id="treeGreen" x1="0" x2="1">
+              <stop stop-color="#357d4e"/>
+              <stop offset="1" stop-color="#12452f"/>
+            </linearGradient>
+            <linearGradient id="treeGold" x1="0" x2="1">
+              <stop stop-color="#f3d58a"/>
+              <stop offset="1" stop-color="#b9863f"/>
+            </linearGradient>
+          </defs>
+
+          <!-- star -->
+          <path d="M175 12 L187 43 L220 44 L194 64 L203 96 L175 77 L147 96 L156 64 L130 44 L163 43Z"
+            fill="url(#treeGold)" stroke="#f8e2a9" stroke-width="2"/>
+
+          <!-- tree body -->
+          <path d="M175 75 L90 190 L125 190 L65 285 L120 280 L42 380 L308 380 L230 280 L285 285 L225 190 L260 190Z"
+            fill="url(#treeGreen)" stroke="#d9b66f" stroke-width="3"/>
+
+          <!-- branches -->
+          <path d="M175 110 L105 190 H245Z" fill="#2d7046"/>
+          <path d="M175 190 L80 285 H270Z" fill="#205d3b"/>
+          <path d="M175 275 L55 375 H295Z" fill="#174a35"/>
+
+          <!-- garland -->
+          <path d="M120 180 Q175 215 230 180 Q175 260 105 280 Q175 320 245 285 Q175 365 92 350"
+            fill="none" stroke="#d9b66f" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- baubles -->
+          <g stroke="#f4d58e" stroke-width="2">
+            <circle cx="147" cy="175" r="10" fill="#b83c46"/>
+            <circle cx="209" cy="210" r="11" fill="#d9b66f"/>
+            <circle cx="125" cy="260" r="10" fill="#b83c46"/>
+            <circle cx="226" cy="295" r="11" fill="#d9b66f"/>
+            <circle cx="174" cy="320" r="10" fill="#b83c46"/>
+            <circle cx="95" cy="345" r="9" fill="#d9b66f"/>
+            <circle cx="253" cy="350" r="9" fill="#b83c46"/>
+          </g>
+
+          <!-- candy canes -->
+          <path d="M175 125 V154 Q175 165 185 165 Q195 165 195 154"
+            fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M175 136 L180 140 M175 150 L180 154"
+            stroke="#b83c46" stroke-width="5"/>
+
+          <!-- lights -->
+          <g fill="#f9df9a">
+            <circle cx="157" cy="215" r="4"/>
+            <circle cx="205" cy="250" r="4"/>
+            <circle cx="142" cy="305" r="4"/>
+            <circle cx="185" cy="355" r="4"/>
+            <circle cx="244" cy="190" r="4"/>
+          </g>
+
+          <!-- trunk -->
+          <rect x="157" y="375" width="36" height="48" rx="3" fill="#80543a"/>
+
+          <!-- snow -->
+          <path d="M45 380 Q175 365 305 380" stroke="#fffaf0" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+        </svg>
+      </div>
+
+      <div class="scene-caption">MERRY CHRISTMAS · WITH LOVE</div>
+    </div>
+
+    <div class="snowball-area">
+      <div class="eyebrow" style="color:var(--gold)">A snowball for you</div>
+      <p>Throw a snowball and send a little Christmas cheer.</p>
+
+      <div class="snowball-buttons">
         <button class="snowball" onclick="throwSnowball()">❄</button>
         <button class="snowball" onclick="throwSnowball()">❄</button>
         <button class="snowball" onclick="throwSnowball()">❄</button>
       </div>
+
       <div class="snowball-message" id="snowballMessage">
         Let it snow, let it snow...
       </div>
     </div>
+
   </div>
 </section>
 
@@ -1023,20 +1253,20 @@ footer p {
 
 <section class="letter-section" id="letter">
   <div class="container">
-    <div class="eyebrow">The final delivery</div>
-    <h2 class="section-title">A Christmas Letter</h2>
-    <p class="section-subtitle">
-      And finally, something I wanted you to read.
-    </p>
 
-    <div class="letter-paper">
+    <div class="section-heading">
+      <div class="eyebrow">The final delivery</div>
+      <h2>A Christmas Letter</h2>
+      <div class="gold-divider"></div>
+      <p>And finally, something I wanted you to read.</p>
+    </div>
+
+    <article class="letter-paper">
       <div class="letter-date">December 25 · Christmas Day</div>
 
       <h3>To Someone Special,</h3>
 
-      <p>
-        Merry Christmas, my dear.
-      </p>
+      <p>Merry Christmas, my dear.</p>
 
       <p>
         I hope this Christmas brings you warmth, happiness,
@@ -1063,17 +1293,15 @@ footer p {
         and many more Christmases to come.
       </p>
 
-      <p>
-        With all my affection,
-      </p>
+      <p>With all my affection,</p>
 
-      <div class="letter-signature">Your Christmas person ♡</div>
-    </div>
+      <div class="signature">Your Christmas person ♡</div>
+    </article>
+
   </div>
 </section>
 
 <footer>
-  <div class="footer-star">✦ ❄ ✦</div>
   <h2>Until the next Christmas.</h2>
   <p>
     SENT WITH LOVE FROM THE NORTH POLE<br>
@@ -1082,6 +1310,7 @@ footer p {
 </footer>
 
 <script>
+
 /* MUSIC */
 
 const music = document.getElementById("music");
@@ -1095,9 +1324,11 @@ function startMusic() {
       musicStarted = true;
     })
     .catch(() => {
-      // Browser may require another user interaction.
+      // Browser may block playback until another interaction.
     });
 }
+
+/* OPEN MAIL */
 
 document.getElementById("openMail").addEventListener("click", () => {
   startMusic();
@@ -1106,64 +1337,67 @@ document.getElementById("openMail").addEventListener("click", () => {
   });
 });
 
-/* SNOWFALL */
+/* SNOW */
 
-const snow = document.getElementById("snow");
+const snowContainer = document.getElementById("snow");
 
-function createSnow() {
+function makeSnow() {
   const flake = document.createElement("span");
-  flake.className = "flake";
-  flake.textContent = Math.random() > .5 ? "❄" : "·";
+  flake.className = "snowflake";
+  flake.textContent = Math.random() > .5 ? "❄" : "✧";
 
   flake.style.left = Math.random() * 100 + "vw";
-  flake.style.fontSize = (Math.random() * 10 + 7) + "px";
-  flake.style.animationDuration = (Math.random() * 7 + 7) + "s";
+  flake.style.fontSize = (Math.random() * 11 + 7) + "px";
+  flake.style.animationDuration = (Math.random() * 8 + 7) + "s";
   flake.style.opacity = Math.random() * .6 + .25;
 
-  snow.appendChild(flake);
+  snowContainer.appendChild(flake);
 
-  setTimeout(() => flake.remove(), 15000);
+  setTimeout(() => flake.remove(), 16000);
 }
 
 for (let i = 0; i < 35; i++) {
-  setTimeout(createSnow, i * 180);
+  setTimeout(makeSnow, i * 180);
 }
 
-setInterval(createSnow, 400);
+setInterval(makeSnow, 450);
 
-/* INTERACTION */
+/* AFFECTION INTERACTIONS */
 
-const result = document.getElementById("interactionResult");
+const interactionResult =
+  document.getElementById("interactionResult");
 
-function showResult(icon, message, small) {
-  result.innerHTML = `
-    <div class="result-message">${message}</div>
-    <div class="result-small">${small}</div>
-  `;
+function showInteraction(icon, title, subtitle) {
+  interactionResult.innerHTML = "";
 
-  if (icon === "hug") {
-    const element = document.createElement("div");
-    element.className = "hug-animation";
-    element.textContent = "🫂";
-    result.prepend(element);
+  if (icon) {
+    const image = document.createElement("div");
+    image.className = "animation-icon";
+    image.textContent = icon;
+    interactionResult.appendChild(image);
   }
 
-  if (icon === "kiss") {
-    const element = document.createElement("div");
-    element.className = "kiss-animation";
-    element.textContent = "💋";
-    result.prepend(element);
-  }
+  const main = document.createElement("div");
+  main.className = "result-main";
+  main.textContent = title;
+
+  const sub = document.createElement("div");
+  sub.className = "result-sub";
+  sub.textContent = subtitle;
+
+  interactionResult.append(main, sub);
 }
 
 document.getElementById("hugButton").addEventListener("click", () => {
   startMusic();
-  showResult(
-    "hug",
+
+  showInteraction(
+    "🫂",
     "Sending you the warmest hug.",
     "Consider yourself wrapped in the coziest Christmas hug. ♡"
   );
-  createFloating("♡");
+
+  floatEffect("♡");
 });
 
 let kisses = 0;
@@ -1171,15 +1405,16 @@ let kisses = 0;
 document.getElementById("kissButton").addEventListener("click", () => {
   startMusic();
   kisses++;
+
   document.getElementById("kissCount").textContent = kisses;
 
-  showResult(
-    "kiss",
+  showInteraction(
+    "💋",
     "A kiss, delivered with love.",
-    "You've received " + kisses + " kiss" + (kisses > 1 ? "es" : "") + ". ♡"
+    "You've received " + kisses + " kiss" + (kisses === 1 ? "" : "es") + ". ♡"
   );
 
-  createFloating("💋");
+  floatEffect("♥");
 });
 
 /* COUPONS */
@@ -1190,12 +1425,12 @@ function redeemCoupon(message) {
   document.getElementById("couponResult").textContent =
     "✦ Coupon redeemed: " + message;
 
-  createFloating("✦");
+  floatEffect("✦");
 }
 
 /* SNOWBALL */
 
-const snowballMessages = [
+const snowMessages = [
   "A snowball full of Christmas cheer! ❄",
   "A tiny winter surprise for you. ♡",
   "Hope this made you smile!",
@@ -1203,37 +1438,35 @@ const snowballMessages = [
   "Catch this! Merry Christmas! 🎄"
 ];
 
-let snowballIndex = 0;
+let snowIndex = 0;
 
 function throwSnowball() {
   startMusic();
 
-  const message = snowballMessages[
-    snowballIndex % snowballMessages.length
-  ];
+  document.getElementById("snowballMessage").textContent =
+    snowMessages[snowIndex % snowMessages.length];
 
-  document.getElementById("snowballMessage").textContent = message;
-  snowballIndex++;
-
-  createFloating("❄");
+  snowIndex++;
+  floatEffect("❄");
 }
 
-/* FLOATING EFFECT */
+/* FLOATING DECORATION */
 
-function createFloating(symbol) {
-  const item = document.createElement("div");
+function floatEffect(symbol) {
+  const element = document.createElement("span");
 
-  item.className = "floating";
-  item.textContent = symbol;
-  item.style.left = (Math.random() * 70 + 15) + "vw";
-  item.style.bottom = "15%";
+  element.className = "float-effect";
+  element.textContent = symbol;
+  element.style.left = (Math.random() * 75 + 10) + "vw";
+  element.style.bottom = "15%";
+  element.style.fontSize = "25px";
 
-  document.body.appendChild(item);
+  document.body.appendChild(element);
 
-  setTimeout(() => item.remove(), 2200);
+  setTimeout(() => element.remove(), 2000);
 }
 
-/* START MUSIC ON FIRST INTERACTION */
+/* MUSIC ON FIRST INTERACTION */
 
 document.addEventListener("click", startMusic, { once: true });
 
