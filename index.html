@@ -185,6 +185,111 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
 .kiss-count-label{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#9b7868}
 @media(max-width:520px){.coupon-list.romantic-coupons,.note-list.romantic-notes{grid-template-columns:1fr}.hug-person{font-size:53px}.romance-heading{align-items:flex-start}.romance-medallion{width:60px;height:60px;flex-basis:60px;font-size:26px}.romance-copy{font-size:18px}}
 
+
+
+/* Final mobile layout refinement */
+@media (max-width: 520px) {
+  /* Keep the brand and navigation aligned, with even spacing. */
+  .topbar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 12px 11px;
+  }
+  .brand {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: .12em;
+    white-space: nowrap;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 7px 15px;
+    width: 100%;
+    font-size: 8px;
+    line-height: 1.3;
+    letter-spacing: .11em;
+  }
+  .nav a {
+    display: block;
+    padding: 3px 0;
+    white-space: nowrap;
+  }
+
+  /* Give the hero title room below the two-row header. */
+  .hero {
+    padding-top: 145px;
+  }
+
+  /* Make the Christmas postage stamp fit its space without crowding the art. */
+  .hero-stamp {
+    width: 72px;
+    height: 88px;
+    left: 0;
+    bottom: 0;
+    padding: 5px;
+    transform: rotate(-6deg);
+  }
+  .hero-stamp div {
+    font-size: 8px;
+    line-height: 1.25;
+    letter-spacing: .04em;
+  }
+  .hero-stamp strong {
+    font-size: 23px;
+    line-height: 1.05;
+  }
+  .hero-seal {
+    right: 0;
+    bottom: 17px;
+    width: 58px;
+    height: 58px;
+    font-size: 21px;
+  }
+
+  /* Keep both Christmas trees outside the row of houses. */
+  .village-scene {
+    min-height: 345px;
+  }
+  .village-buildings {
+    width: 82%;
+    height: 205px;
+    bottom: 55px;
+    gap: 5px;
+  }
+  .house {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+  .house:nth-child(2) {
+    flex: 1.2 1 0;
+  }
+  .tree.left {
+    left: 0 !important;
+    right: auto !important;
+    bottom: 66px;
+    font-size: 62px;
+  }
+  .tree.right {
+    left: auto !important;
+    right: 0 !important;
+    bottom: 66px;
+    font-size: 57px;
+  }
+  .village-label {
+    bottom: 17px;
+    font-size: 14px;
+  }
+}
+
 </style>
 </head>
 <body>
