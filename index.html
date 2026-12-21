@@ -300,6 +300,38 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
   white-space:normal;
 }
 
+
+
+/* V9: final Christmas Town mobile alignment */
+.house-sign{
+  font-size:11px;
+  letter-spacing:.055em;
+  line-height:1.02;
+  white-space:normal;
+}
+
+@media (max-width:520px){
+  /* Cancel the older mobile rule that forced both trees to left:0. */
+  .tree.left{
+    left:2%!important;
+    right:auto!important;
+    font-size:58px!important;
+    bottom:48px!important;
+  }
+  .tree.right{
+    left:auto!important;
+    right:2%!important;
+    font-size:58px!important;
+    bottom:48px!important;
+  }
+  .house-sign{
+    font-size:9px!important;
+    letter-spacing:.045em;
+    line-height:1.02;
+    top:6px;
+  }
+}
+
 </style>
 </head>
 <body>
