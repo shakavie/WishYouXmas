@@ -104,11 +104,9 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
 .house:after{content:"";position:absolute;top:55px;left:50%;transform:translateX(-50%);width:37px;height:55px;background:#f4c96f;border:5px solid #f3dfc2;box-shadow:0 0 25px #f7ce7188}
 .house-window{position:absolute;bottom:22px;left:10%;width:26px;height:35px;background:#f4c96f;border:4px solid #f3dfc2;box-shadow:0 0 15px #f7ce7166}
 .house-window.right{left:auto;right:10%}
-/* Side houses: remove one crowded lower window; keep the upper glowing window and one lower window. */
- .house:first-child .house-window.right{display:none}
+.house:first-child .house-window.right{display:none}
 .house:first-child:after{top:34px}
 .house:first-child .house-window{bottom:12px}
-/* Right-hand house: four matching windows in a spacious 2x2 layout. */
 .house:last-child:after{display:none}
 .house:last-child .house-window{display:block;width:20px;height:28px;bottom:40px;left:14%;right:auto}
 .house:last-child .house-window.right{left:auto;right:14%}
@@ -127,7 +125,10 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
 .letter-wrap .section-intro{margin:0 auto 45px}
 .envelope{position:relative;max-width:760px;margin:auto;padding:0 35px 35px;background:#e8d5b9;color:#50332d;box-shadow:0 30px 60px #310d1a66;transform:rotate(-.6deg)}
 .envelope-top{height:65px;margin:0 -35px 0;background:linear-gradient(135deg,#d6bd9d,#f4e5cd);clip-path:polygon(0 0,100% 0,50% 100%);opacity:.8}
-.letter-paper{position:relative;margin:-18px 18px 0;padding:50px clamp(22px,6vw,75px) 55px;background:#fff8ec;border:1px solid #d7c2a4;text-align:left;box-shadow:0 5px 15px #59352712}
+.letter-paper{position:relative;margin:-18px 18px 0;padding:50px clamp(22px,6vw,75px) 55px;background:#fff8ec;border:1px solid #d7c2a4;text-align:left;box-shadow:0 5px 15px #59352712;max-height:min(72vh,720px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#c59b7b #f3e6d5}
+.letter-paper::-webkit-scrollbar{width:7px}
+.letter-paper::-webkit-scrollbar-track{background:#f3e6d5}
+.letter-paper::-webkit-scrollbar-thumb{background:#c59b7b;border-radius:10px}
 .letter-paper:before{content:"";position:absolute;inset:10px;border:1px solid #e9d8c0;pointer-events:none}
 .letter-topline{display:flex;justify-content:space-between;gap:15px;color:#a47b62;font-size:9px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #e7d5bd;padding-bottom:17px}
 .letter-paper h2{font:500 clamp(35px,5vw,54px)/1.05 "Cormorant Garamond",serif;color:#792b38;margin:28px 0 20px}
@@ -180,31 +181,28 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
 .note-list.romantic-notes{grid-template-columns:repeat(2,1fr);gap:14px}
 .romantic-note{position:relative;min-height:125px;padding:23px 22px 20px;background:#fff9f0;border:1px solid #e0c8ac;box-shadow:0 7px 15px #71432a0b}
 .romantic-note:before{content:"“";position:absolute;right:13px;top:-10px;font:65px "Cormorant Garamond",serif;color:#d9b9a0}
-.romantic-note p{position:relative;z-index:1;font:italic 21px/1.45 "Cormorant Garamond",serif;color:#713a40;margin:0}
+.romantic-note .note-prompt{position:relative;z-index:1;font:600 17px/1.35 "DM Sans",sans-serif;color:#8d293a;margin:0 0 10px}
+.romantic-note .note-message{position:relative;z-index:1;font:400 19px/1.5 "Cormorant Garamond",serif;color:#713a40;margin:0}
 .romantic-note small{display:block;margin-top:12px;color:#b1846b;font-size:8px;letter-spacing:.17em;text-transform:uppercase}
-.kiss-count-label{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#9b7868}
-@media(max-width:520px){.coupon-list.romantic-coupons,.note-list.romantic-notes{grid-template-columns:1fr}.hug-person{font-size:53px}.romance-heading{align-items:flex-start}.romance-medallion{width:60px;height:60px;flex-basis:60px;font-size:26px}.romance-copy{font-size:18px}}
-
-
-
-/* Responsive layout correction — desktop, tablet and mobile */
-/* Shared desktop baseline */
-.hero h1 em{
-  margin:9px 0 0 -8px;
-  transform:translateX(-10px);
+.coupon-list.romantic-coupons{grid-template-columns:repeat(2,minmax(0,1fr))}
+.romantic-coupon strong{font:600 25px/1.12 "Cormorant Garamond",serif;letter-spacing:.01em}
+.romantic-coupon .coupon-description{display:block;margin-top:7px;font:400 16px/1.45 "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:#79594d}
+.romantic-coupon .coupon-mark{font:600 12px "DM Sans",sans-serif;letter-spacing:.16em}
+.coupons-main-title{font:600 27px/1.1 "Cormorant Garamond",serif;letter-spacing:.06em;color:#792b38;margin:0 0 10px}
+.notes-main-title{font:600 27px/1.1 "Cormorant Garamond",serif;letter-spacing:.06em;color:#792b38;margin:0 0 10px}
+@media(max-width:520px){
+ .coupon-list.romantic-coupons,.note-list.romantic-notes{grid-template-columns:1fr}
+ .romantic-coupon{min-height:0;padding:20px 22px}
+ .romantic-coupon strong{font-size:24px}
+ .romantic-coupon .coupon-description{font-size:16px}
+ .romantic-note{padding:22px 19px}
+ .romantic-note .note-prompt{font-size:16px}
+ .romantic-note .note-message{font-size:18px}
+ .hug-person{font-size:53px}.romance-heading{align-items:flex-start}.romance-medallion{width:60px;height:60px;flex-basis:60px;font-size:26px}.romance-copy{font-size:18px}
+ .letter-paper{max-height:68vh;padding:34px 19px 42px}
+ .letter-paper h2{font-size:34px}
+ .letter-paper p{font-size:17px;line-height:1.75}
 }
-.village-scene{isolation:isolate}
-.village-buildings{
-  width:76%;
-  gap:14px;
-}
-.tree{
-  font-size:112px;
-  bottom:65px;
-}
-.tree.left{left:1.5%;right:auto;font-size:112px;bottom:65px}
-.tree.right{right:1.5%;left:auto;font-size:112px;bottom:65px}
-
 @media (min-width:851px){
   .topbar{padding-left:6vw;padding-right:6vw;gap:28px}
   .brand{white-space:nowrap}
@@ -212,7 +210,6 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
   .hero-inner{gap:clamp(35px,4vw,55px)}
   .hero-art{min-width:0}
 }
-
 @media (min-width:521px) and (max-width:850px){
   .topbar{padding:17px 5vw;flex-direction:column;justify-content:center;gap:12px}
   .brand{font-size:17px;text-align:center}
@@ -227,7 +224,6 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
   .tree.left{left:1.5%;right:auto}
   .tree.right{right:1.5%;left:auto}
 }
-
 @media (max-width:520px){
   .topbar{padding:15px 5vw 13px;flex-direction:column;justify-content:center;gap:10px}
   .brand{font-size:14px;letter-spacing:.13em;text-align:center;white-space:nowrap}
@@ -258,80 +254,21 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
   .tree.right{right:1%;left:auto}
   .village-label{font-size:13px;bottom:18px}
 }
-
-
-
-/* Christmas Town detail polish: single large window on the left house */
 .house:first-child:after{display:none}
-.house:first-child .house-window{
-  display:block;
-  width:38px;
-  height:50px;
-  left:50%;
-  right:auto;
-  bottom:22px;
-  transform:translateX(-50%);
-  border-width:4px;
-}
+.house:first-child .house-window{display:block;width:38px;height:50px;left:50%;right:auto;bottom:22px;transform:translateX(-50%);border-width:4px}
 .house:first-child .house-window.right{display:none}
-.house-sign{font-size:13px;letter-spacing:.07em}
-
-@media (min-width:521px) and (max-width:850px){
-  .house:first-child .house-window{width:34px;height:45px;bottom:18px}
-  .house-sign{font-size:12px}
-}
-
-@media (max-width:520px){
-  .house-sign{font-size:12px;letter-spacing:.06em;line-height:1.05}
-}
-
-/* Final requested details: keep the left house's large window unchanged,
-   hide only its extra small window, and stack the inn sign on two lines. */
-.house:first-child .house-window:not(.right){
-  width:38px;
-  height:50px;
-  border-width:4px;
-}
+.house-sign{font-size:13px;letter-spacing:.07em;line-height:1.05;white-space:normal}
+@media (min-width:521px) and (max-width:850px){.house:first-child .house-window{width:34px;height:45px;bottom:18px}.house-sign{font-size:12px}}
+@media (max-width:520px){.house-sign{font-size:12px;letter-spacing:.06em;line-height:1.05}}
+.house:first-child .house-window:not(.right){width:38px;height:50px;border-width:4px}
 .house:first-child .house-window.right{display:none}
-.house-sign{
-  font-size:13px;
-  letter-spacing:.07em;
-  line-height:1.05;
-  white-space:normal;
-}
-
-
-
-/* V9: final Christmas Town mobile alignment */
-.house-sign{
-  font-size:11px;
-  letter-spacing:.055em;
-  line-height:1.02;
-  white-space:normal;
-}
-
+.house-sign{font-size:13px;letter-spacing:.07em;line-height:1.05;white-space:normal}
+.house-sign{font-size:11px;letter-spacing:.055em;line-height:1.02;white-space:normal}
 @media (max-width:520px){
-  /* Cancel the older mobile rule that forced both trees to left:0. */
-  .tree.left{
-    left:2%!important;
-    right:auto!important;
-    font-size:58px!important;
-    bottom:48px!important;
-  }
-  .tree.right{
-    left:auto!important;
-    right:2%!important;
-    font-size:58px!important;
-    bottom:48px!important;
-  }
-  .house-sign{
-    font-size:9px!important;
-    letter-spacing:.045em;
-    line-height:1.02;
-    top:13px;
-  }
+ .tree.left{left:2%!important;right:auto!important;font-size:58px!important;bottom:48px!important}
+ .tree.right{left:auto!important;right:2%!important;font-size:58px!important;bottom:48px!important}
+ .house-sign{font-size:9px!important;letter-spacing:.045em;line-height:1.02;top:13px}
 }
-
 </style>
 </head>
 <body>
@@ -340,7 +277,6 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
   <a class="brand" href="#home">North Pole <span>Postal Co.</span></a>
   <nav class="nav"><a href="#home">Home</a><a href="#mailroom">The Mail</a><a href="#village">Christmas Town</a><a href="#letter">Your Letter</a></nav>
 </header>
-
 <main>
 <section class="hero" id="home">
   <div class="string-lights" id="lights"></div>
@@ -385,7 +321,6 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
     </div>
   </div>
 </section>
-
 <section class="section mailroom" id="mailroom">
   <div class="mail-heading">
     <div><div class="section-kicker">01 — Contents of your parcel</div><h2 class="section-title">A few things<br>sent with love.</h2><p class="section-intro">The post office checked the parcel twice. Everything is here, safely wrapped and waiting for you to open.</p></div>
@@ -401,7 +336,6 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
     <button class="panel-close" aria-label="Close panel">×</button><div id="panel-content"></div>
   </div>
 </section>
-
 <section class="section village" id="village">
   <div class="section-kicker">02 — A stop in Christmas Town</div>
   <h2 class="section-title">Where the bells<br>never stop ringing.</h2>
@@ -421,7 +355,6 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
   </div>
   <p class="village-message" id="villageMessage">The village is waiting for you.</p>
 </section>
-
 <section class="letter-section" id="letter">
   <div class="letter-wrap">
     <div class="section-kicker">03 — The final delivery</div>
@@ -431,13 +364,24 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
       <div class="envelope-top"></div>
       <article class="letter-paper">
         <div class="letter-topline"><span>North Pole · Christmas correspondence</span><span>25 / XII</span></div>
-        <h2>To my favourite person,</h2>
-        <p>Merry Christmas, my dear.</p>
-        <p>I hope this season brings you the kind of happiness that stays long after the decorations come down. I hope you find warmth in ordinary moments, reasons to smile on difficult days, and reminders that you are appreciated more than words can properly explain.</p>
-        <p>Thank you for being someone worth celebrating. If I could send one thing along with this letter, it would be more time together, a thousand shared laughs, and the certainty that you never have to wonder whether you matter.</p>
-        <p>May your Christmas be soft, bright, and full of beautiful things. And may the year ahead be kind to you.</p>
-        <div class="letter-sign">With all my affection,</div>
-        <p style="font:600 13px 'DM Sans',sans-serif;color:#8d293a;margin-top:4px">Your sender ♡</p>
+        <h2>MERRY CHRISTMAS, LORELEI LUETTA.</h2>
+        <p>To my favourite bb,</p>
+        <p>Merry Christmas, love.</p>
+        <p>I don’t know if I say this enough, but I’m genuinely glad to have you in my life. Out of all the people I could’ve crossed paths with, somehow I got to meet you, get to know you, and eventually have you as someone I can call mine. And honestly, that’s something I wouldn’t trade for anything.</p>
+        <p>I know I’m not always the most expressive person. Sometimes I struggle to put my feelings into words, and sometimes I might come across as someone who doesn’t say much. But don’t ever think that means I don’t care. I notice the little things about you, I remember the things you tell me, and I care about how your day goes, even when you think it’s nothing worth talking about.</p>
+        <p>I want you to know that you have a place in my life where you don’t have to pretend to be okay all the time. You can tell me when you’re tired, when you’re upset, when something bothers you, or when you simply need someone to listen. You don’t always have to figure things out by yourself. Let me be there for you, too.</p>
+        <p>And, Luetta, I hope you understand that I don’t love you only when things are easy. I want to know every side of you, including the parts you might find difficult to show other people. I want to understand you better, learn how you think, and become someone who knows how to handle your heart with care.</p>
+        <p>I’m not going to pretend that I’m a perfect boyfriend. I have my own flaws, and there will probably be moments when I get things wrong. But I don’t want my pride to become bigger than what we have. If something goes wrong, I’d rather talk it through with you than leave you wondering where you stand with me.</p>
+        <p>I want to make memories with you. The simple ones, the ridiculous ones, and the unforgettable ones. I want more late-night conversations, random pictures, spontaneous plans, little arguments, stupid jokes, and all those ordinary moments that somehow become special because you’re in them.</p>
+        <p>I hope you keep growing into the person you want to be. Go after your dreams, take care of yourself, and don’t ever doubt your own worth. I want to see you win in life, and I want to be there to celebrate every little victory with you. I’ll always want the best for you, even in the moments when you forget how capable you are.</p>
+        <p>This Christmas, I don’t have some grand promise about how everything will turn out. What I do have is a genuine intention to love you properly, respect you, be honest with you, and never make you feel like your presence in my life is something ordinary.</p>
+        <p>Thank you for being you. Thank you for letting me love you, for giving me reasons to smile, and for making even the most uneventful days feel a little better.</p>
+        <p>If you ever forget how much you mean to me, come back and read this letter. I hope it reminds you that there’s someone who is genuinely happy to have you around, someone who is proud to call you his baby, and someone who doesn’t want to take your love for granted.</p>
+        <p>Merry Christmas, my baby.</p>
+        <p>I hope this is just one of many Christmases we’ll get to share. More years, more memories, more growth, and hopefully a whole lot more of us being stupid together.</p>
+        <p>I love you, Lorelei. Take care of yourself, keep that pretty head of yours up, and remember that you’ve got me.</p>
+        <div class="letter-sign">All yours,</div>
+        <p style="font:600 13px 'DM Sans',sans-serif;color:#8d293a;margin-top:4px">Maeza. ♡</p>
       </article>
       <div class="wax">S</div>
     </div>
@@ -445,7 +389,6 @@ background:radial-gradient(ellipse at 50% 30%,#a63243 0%,#842638 38%,#581927 100
 </section>
 </main>
 <footer class="footer"><span>North Pole Postal Co. · Special Christmas Edition</span><span>Delivered with affection, sealed with love ♡</span></footer>
-
 <audio id="bgMusic" src="chris.m4a" loop preload="auto"></audio>
 <button class="music-toggle" id="musicToggle" aria-label="Toggle music" title="Play music">♫</button>
 <div class="toast" id="toast"></div>
@@ -467,8 +410,20 @@ const panel=document.getElementById('panel'), panelContent=document.getElementBy
 const contents={
  hug:`<div class="panel-inner"><div class="romance-heading"><div class="romance-medallion">♡</div><div><div class="section-kicker">A moment of comfort, sealed with love</div><h3 class="panel-title">Come here, sweetheart.</h3></div></div><div class="hug-art"><span class="hug-person">🧸</span><span class="hug-heart">♥</span><span class="hug-person" style="animation-delay:.5s">🧸</span></div><p class="romance-copy">If I were there, I’d pull you into the warmest hug and stay just a moment longer. Until then, let this be a reminder that you deserve tenderness, comfort, and someone who makes the world feel softer.</p><p class="panel-body">♡ Your hug has been delivered. No need to give it back.</p></div>`,
  kiss:`<div class="panel-inner"><div class="romance-heading"><div class="romance-medallion">💋</div><div><div class="section-kicker">Express affection delivery</div><h3 class="panel-title">A kiss, just because.</h3></div></div><div class="kiss-stage"><span class="kiss-heart">♥</span><span class="kiss-heart">♡</span><span class="kiss-heart">✧</span><span class="kiss-heart">♥</span><span class="kiss-main">💋</span></div><p class="romance-copy">A soft kiss sent across the miles, with some extra affection tucked inside. Consider this your reminder that you’re very, very adored.</p><div class="counter"><strong id="kissCount">01</strong><div><div class="kiss-count-label">Kisses delivered</div><p class="panel-body" style="margin:2px 0">And counting, if you’d like.</p></div><button id="moreKiss">Send another ♡</button></div></div>`,
- coupons:`<div class="panel-inner"><div class="romance-heading"><div class="romance-medallion">🎟</div><div><div class="section-kicker">Redeemable affection</div><h3 class="panel-title">A pocketful of promises.</h3></div></div><p class="romance-copy">Six thoughtful promises, made for the moments when you want to feel especially loved. Keep them close; there’s no expiry date.</p><div class="coupon-list romantic-coupons"><div class="romantic-coupon"><div class="coupon-mark">♡ 01 ♡</div><strong>One long, warm hug</strong><span>For whenever you need comfort</span></div><div class="romantic-coupon"><div class="coupon-mark">♡ 02 ♡</div><strong>Your favourite treat</strong><span>A sweet day, chosen by you</span></div><div class="romantic-coupon"><div class="coupon-mark">♡ 03 ♡</div><strong>A date made for you</strong><span>Your plans, my company</span></div><div class="romantic-coupon"><div class="coupon-mark">♡ 04 ♡</div><strong>Unlimited reassurance</strong><span>For the days you need it most</span></div><div class="romantic-coupon"><div class="coupon-mark">♡ 05 ♡</div><strong>One slow evening</strong><span>No rush, just us and our time</span></div><div class="romantic-coupon"><div class="coupon-mark">♡ 06 ♡</div><strong>A surprise from me</strong><span>Simply because you deserve it</span></div></div></div>`,
- notes:`<div class="panel-inner"><div class="romance-heading"><div class="romance-medallion">✉</div><div><div class="section-kicker">Words tucked between the ribbons</div><h3 class="panel-title">For your eyes only.</h3></div></div><p class="romance-copy">A few things I hope you never forget, especially on the days you need to hear them.</p><div class="note-list romantic-notes"><div class="romantic-note"><p>You make my favourite moments even better just by being in them.</p><small>Note no. 01 · Always</small></div><div class="romantic-note"><p>I hope you feel as cherished as you make the people around you feel.</p><small>Note no. 02 · With care</small></div><div class="romantic-note"><p>If I could wrap up a feeling and send it to you, it would be how much you mean to me.</p><small>Note no. 03 · From the heart</small></div><div class="romantic-note"><p>Out of all the Christmas wishes, having more moments with you is my favourite.</p><small>Note no. 04 · Christmas wish</small></div></div></div>`
+ coupons:`<div class="panel-inner"><div class="romance-heading"><div class="romance-medallion">🎟</div><div><div class="section-kicker">Redeemable affection</div><h3 class="panel-title">SIX COUPONS FOR MY GIRL</h3></div></div><p class="romance-copy">Six promises, saved just for you. Redeem them whenever you want a little more time, care, or affection.</p><div class="coupon-list romantic-coupons">
+ <div class="romantic-coupon"><div class="coupon-mark">♡ 01 ♡</div><strong>Your Personal Chauffeur</strong><span class="coupon-description">I’ll take you wherever you wanna go.</span></div>
+ <div class="romantic-coupon"><div class="coupon-mark">♡ 02 ♡</div><strong>One Long Hug</strong><span class="coupon-description">No talking, just let me hold you.</span></div>
+ <div class="romantic-coupon"><div class="coupon-mark">♡ 03 ♡</div><strong>Your Favourite Meal</strong><span class="coupon-description">My treat, no arguments.</span></div>
+ <div class="romantic-coupon"><div class="coupon-mark">♡ 04 ♡</div><strong>Midnight Talks</strong><span class="coupon-description">Anytime you need me, I’m here.</span></div>
+ <div class="romantic-coupon"><div class="coupon-mark">♡ 05 ♡</div><strong>A Day Just for Us</strong><span class="coupon-description">No distractions, just you and me.</span></div>
+ <div class="romantic-coupon"><div class="coupon-mark">♡ 06 ♡</div><strong>Unlimited Kisses</strong><span class="coupon-description">Valid anytime, anywhere with me.</span></div>
+ </div></div>`,
+ notes:`<div class="panel-inner"><div class="romance-heading"><div class="romance-medallion">✉</div><div><div class="section-kicker">Words tucked between the ribbons</div><h3 class="panel-title">FOUR LITTLE NOTES FOR LUETTA</h3></div></div><p class="romance-copy">A few things I hope you never forget, especially on the days you need to hear them.</p><div class="note-list romantic-notes">
+ <div class="romantic-note"><p class="note-prompt">01. Read this when you miss me.</p><p class="note-message">I wish I could be right next to you whenever you miss me. Until then, remember that there’s a man out here who thinks about you more than he probably says.</p><small>Note no. 01 · For you</small></div>
+ <div class="romantic-note"><p class="note-prompt">02. Read this when you’re having a bad day.</p><p class="note-message">You don’t have to explain everything or pretend you’re okay around me. Take your time, breathe, and let me be there for you. You don’t have to handle everything on your own, baby.</p><small>Note no. 02 · With care</small></div>
+ <div class="romantic-note"><p class="note-prompt">03. Read this when you doubt yourself.</p><p class="note-message">I hope you see yourself the way I see you. You’re beautiful, capable, and worth every good thing coming your way. Never let a bad day make you question the woman you are.</p><small>Note no. 03 · Always</small></div>
+ <div class="romantic-note"><p class="note-prompt">04. Read this when you need reassurance.</p><p class="note-message">I’m not here just for the good days, Lorelei. I want to be around when things get difficult too. I want to understand you, stand beside you, and keep choosing us through it all.</p><small>Note no. 04 · From the heart</small></div>
+ </div></div>`
 };
 document.querySelectorAll('[data-panel]').forEach(btn=>btn.addEventListener('click',()=>{
  panelContent.innerHTML=contents[btn.dataset.panel];panel.classList.add('show');panel.scrollIntoView({behavior:'smooth',block:'nearest'});
